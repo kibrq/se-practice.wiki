@@ -1,7 +1,7 @@
 ## Description
-"Disease Akinator" приложение предназначенное для помощи людям определить или хотя бы сузить круг возможных диагнозов по симптомам, выявленным ими самими. Также наше приложение может помочь записаться к врачу, специализирующимуся на некоторых болезнях.
+Disease Akinator is an app designed to help people identify or at least narrow down possible diagnoses based on symptoms they have identified themselves. Our app can also help you make an appointment with a doctor who specializes in certain diseases.
 
 ## What is done
-Реализованы основные модели, использующиеся в приложении. Реализован метод определения наиболее вероятных болезней по заданным симптомам и определение менее занятого доктора, который бы мог помочь с выявлением точного диагноза и лечением.
+The basic models used in the application have been implemented as well as the method for determining the most likely diseases based on given symptoms and identifying a less busy doctor who could help with identifying the exact diagnosis and treatment.
 
 ## [Documentation](https://github.com/kibrq/se-practice/wiki/Source-code-description)
