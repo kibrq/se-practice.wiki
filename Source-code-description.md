@@ -1,4 +1,3 @@
-# Application description
 ## Models
 В нашем приложении есть несколько базовых моделей. 
 
