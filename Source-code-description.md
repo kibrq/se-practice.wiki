@@ -7,7 +7,7 @@ There are several basic models in our application.
 
 [`DoctorType`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/DoctorType.java) - class describing the type of doctor. For example: an ophthalmologist, a neurologist, and so on. A type has an id, a name, and a set of diseases that a given type of doctor treats for.
 
-[`Doctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Doctor.java) - a class describing a specific doctor. It has a type, name, occupancy, and id.
+[`Doctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Doctor.java) - class describing a specific doctor. It has a type, name, occupancy, and id.
 
 ## Repository
 Class [`Repository`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/repository/Repository.java) implements storage of models. It has a transparent set of methods that allows you to find some models.
