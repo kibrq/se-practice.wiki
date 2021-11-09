@@ -1,30 +1,29 @@
 ## Models
-В нашем приложении есть несколько базовых моделей. 
+There are several basic models in our application.
 
-[`Symptom`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Symptom.java) - класс, описывающий симптом, у него есть название и id.
+[`Symptom`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Symptom.java) - a class describing a symptom, it has a name and an id.
 
-[`Disease`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Disease.java) - класс, описывающий болезнь. У болезни есть набор симптомов, id, и название.
+[`Disease`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Disease.java) - class describing the disease. A disease has a set of symptoms, an id, and a name.
 
-[`DoctorType`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/DoctorType.java) - класс, описывающий типа доктора. Например: офтальмолог, невролог, и так далее. У типа есть id, название, и набор болезней, от которых лечит данный тип доктора.
+[`DoctorType`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/DoctorType.java) - class describing the type of doctor. For example: an ophthalmologist, a neurologist, and so on. A type has an id, a name, and a set of diseases that a given type of doctor treats for.
 
-[`Doctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Doctor.java) - класс, описывающий конкретного доктора. У него есть тип, имя, занятость, и id.
+[`Doctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Doctor.java) - a class describing a specific doctor. It has a type, name, occupancy, and id.
 
 ## Repository
-Класс [`Repository`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/repository/Repository.java) реализует хранение моделек. У него есть прозрачный набор методов, позволящий найти какие-то модели.
+Class [`Repository`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/repository/Repository.java) implements storage of models. It has a transparent set of methods that allows you to find some models.
 
 ## Interaction
-Есть класс [`Interaction`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/interaction/Interaction.java), который осущетсвляет взаимодействие с пользователем - спрашивает его о симптомах. Для создания, кроме потоков ввода и вывода данному классу нужна функция, которая преобразует симптом в вопрос. Например, функция может выглядеть следующим образом:
+There is an [`Interaction`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/interaction/Interaction.java), which interacts with the user - asks him about the symptoms. To create, in addition to the input and output streams, this class needs a function that converts a symptom into a question. For example, a function might look like this:
 ```java
 var func = s -> "Do you have " + s.getName();
 ```
 
-Также имеется функция, которая может принять сразу список симптомов и поочередно спроисть о них у пользователя.
+There is also a function that can take a list of symptoms at once and ask the user about them one by one.
 
 ## DiseaseDeterminantService
 
-В данном классе определены некоторые методы помогающие при определении болезни по симптомам.
-
-Метод [`measureProbabiliy`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L20) измеряет вероятность того, что возможна такая болезнь, при таких ответах на вопросы о симптомах. Точное значение не особо важно, но важны относительные значения. Например
+This class defines some methods to assist in identifying disease by symptoms.
+Method [`measureProbabiliy`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L20) measures the likelihood that such a disease is possible, given such answers to questions about symptoms. The exact value is not very important, but the relative values ​​are important. For example
 ```java
 Disease flu = ...
 Symptom sneezing = ...
@@ -32,16 +31,15 @@ Symptom sneezing = ...
 measrueProbability(flu, Map.of(sneezing, Answer.DEFINETELY_YES)) > measureProbability(flu, Map.of(sneezing, Answer.IDK))
 ```
 
-Метод [`sortByRelevance`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L43) Сортирует список болезней по вероятности их появления при таких ответах на вопросы о симптомах.
+The method [`sortByRelevance`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L43) sorts the list of diseases according to their likelihood of occurring with such responses to symptom questions.
 
-Метод [`diseasesSortedByRelevance`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L65) принимает на вход объекты `Interaction`, `Repository<Disease>`, `Repository<Symptom>` и с помощью них возвращает отсортированный список болезней по тому, как ответил пользователь на вопросы о симптомах.
+The method [`diseasesSortedByRelevance`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DiseaseDeterminantService.java#L65) accepts objects `Interaction`,`Repository <Disease>`,`Repository <Symptom>`and returns a sorted list of diseases based on how the user answered questions about symptoms.
 
 ## DoctorService
 
-Метод [`getAllRelevantTypes`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L12) принимает на вход список докторов и болезнь, а возвращает отфильтрованный список тех докторов, которые могут помочь вылечить данную болезнь.
+The method [`getAllRelevantTypes`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L12) accepts a list of doctors and a disease as input, and returns a filtered list of those doctors who can help cure the given disease.
 
-Метод [`getAllRelevantDoctors`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L18) принимает на вход список докторов и список типов докторов и возвращает список докторов, которые принадлежат одному из передынных типов докторов. 
+The method [`getAllRelevantDoctors`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L18) takes as input a list of doctors and a list of types of doctors and returns a list of doctors that belong to one of the leading types of doctors.
 
-Метод [`getLessBusynessDoctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L22) принимает на вход болезнь и репозитрой докторов, а возвращает менее занятого доктора, который бы мог помочь с данной болзенью.
-
+The method [`getLessBusynessDoctor`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/service/DoctorService.java#L22) accepts a disease and a repository of doctors as input, and returns a less busy doctor who could help with this disease.
 
