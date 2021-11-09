@@ -1,7 +1,7 @@
 ## Models
 There are several basic models in our application.
 
-[`Symptom`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Symptom.java) - a class describing a symptom, it has a name and an id.
+[`Symptom`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Symptom.java) - class describing a symptom, it has a name and an id.
 
 [`Disease`](https://github.com/kibrq/se-practice/blob/task-1/src/main/java/ru/hse/akinator/model/Disease.java) - class describing the disease. A disease has a set of symptoms, an id, and a name.
 
